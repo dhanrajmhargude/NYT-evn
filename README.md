@@ -86,22 +86,6 @@ The environment can return feedback such as:
 - **Win:** The interaction terminates when all four groups have been found.
 - **Loss:** The interaction terminates when four mistakes have been used or the maximum turn limit is reached.
 
-## Reward Function
-
-The environment uses a difficulty-weighted reward based on the groups correctly found, with a penalty for mistakes.
-
-\[
-R = \max\left(0,\ \sum_{g \in G_{\text{found}}}\frac{\text{level}(g)+1}{10} - 0.1 \times \text{mistakes}\right)
-\]
-
-Where:
-
-- \(G_{\text{found}}\) is the set of groups correctly identified.
-- `level(g)` is the difficulty level stored in the dataset: Yellow = 0, Green = 1, Blue = 2, Purple = 3.
-- Each mistake subtracts 0.1 from the score.
-- The maximum possible reward is 1.0, achieved by finding all four groups without mistakes.
-- The reward is floored at 0.0.
-
 ### Group reward weights
 
 | Dataset level | NYT colour | Reward for finding the group |
